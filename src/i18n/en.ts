@@ -37,7 +37,6 @@ export const en = {
         'B2B marketplace for automotive parts between wholesalers in dozens of countries, with millions of references.',
       bullets: [
         'Lead delivery: feasibility with the CTO, specification reviews with the PO, task breakdown, API contracts with the data team, end-to-end validation.',
-        'Built the technical roadmap for refactoring and rewriting strategic areas.',
         'Built B2B purchasing journeys: catalogue search, multi-supplier cart and ordering.',
         'Worked on dynamic pricing and on quantity allocation with dynamic programming under packaging and minimum-order constraints.',
         'Delivered back-office quoting, scheduled catalogue exports, BI dashboards and an Angular to React migration.',
