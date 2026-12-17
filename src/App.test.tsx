@@ -43,6 +43,14 @@ describe('portfolio', () => {
     expect(root.classList.contains('dark')).toBe(true);
   });
 
+  it('no longer mentions the refactoring roadmap in either language', async () => {
+    render(<App />);
+    expect(pageText()).not.toMatch(/technical roadmap/i);
+    fireEvent.click(screen.getByRole('button', { name: 'FR' }));
+    await screen.findByRole('heading', { level: 2, name: 'Expérience' });
+    expect(pageText()).not.toMatch(/roadmap technique/i);
+  });
+
   it('never links the repository that holds company documents', () => {
     render(<App />);
     expect(document.querySelector('a[href*="rag-hyperparams"]')).toBeNull();

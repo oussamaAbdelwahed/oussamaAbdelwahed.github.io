@@ -39,7 +39,6 @@ export const fr: typeof en = {
         'Place de marché B2B de pièces automobiles entre grossistes de dizaines de pays, avec des millions de références.',
       bullets: [
         'Pilotage : faisabilité avec le CTO, revue des spécifications avec le PO, répartition des tâches, contrats d’API avec l’équipe Data, validation de bout en bout.',
-        'Élaboration de la roadmap technique de refactorisation et de réécriture des zones stratégiques.',
         'Parcours d’achat B2B : recherche catalogue, panier multi-fournisseurs et commande.',
         'Tarification dynamique et allocation des quantités par programmation dynamique sous contraintes de conditionnement et de minimum de commande.',
         'Devis du back-office, exports de catalogues planifiés, tableaux de bord BI et migration d’Angular vers React.',
