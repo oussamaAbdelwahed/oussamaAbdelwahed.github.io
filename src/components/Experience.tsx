@@ -7,9 +7,17 @@ import { Tags } from './Tags';
 
 export const Experience = () => {
   const { t, i18n } = useTranslation();
-  const month = new Intl.DateTimeFormat(i18n.resolvedLanguage, { month: 'short', year: 'numeric' });
-  const formatPeriod = ({ from, to }: Period): string =>
-    `${month.format(new Date(from))} – ${to ? month.format(new Date(to)) : t('present')}`;
+  const month = new Intl.DateTimeFormat(`${i18n.resolvedLanguage}-u-ca-gregory-nu-latn`, {
+    month: 'short',
+    year: 'numeric',
+  });
+  // bdi keeps each side of the range in order when the page is right-to-left
+  const formatPeriod = ({ from, to }: Period) => (
+    <>
+      <bdi>{month.format(new Date(from))}</bdi> –{' '}
+      <bdi>{to ? month.format(new Date(to)) : t('present')}</bdi>
+    </>
+  );
 
   return (
     <Section id={SectionId.EXPERIENCE}>
@@ -20,7 +28,10 @@ export const Experience = () => {
         {JOBS.map((job) => (
           <Card key={job.id} variant="outlined">
             <CardContent>
-              <Typography variant="h3">{`${job.company} · ${t(`experience.${job.id}.title`)}`}</Typography>
+              <Typography variant="h3">
+                <bdi>{job.company}</bdi>
+                {` · ${t(`experience.${job.id}.title`)}`}
+              </Typography>
               <Typography variant="body2" color="primary" sx={{ mb: 1 }}>
                 {formatPeriod(job)}
               </Typography>
@@ -42,7 +53,9 @@ export const Experience = () => {
       </Typography>
       {INTERNSHIPS.map((internship) => (
         <Typography key={internship.id} variant="body2" sx={{ mb: 1 }}>
-          <strong>{`${internship.company} · ${formatPeriod(internship)}`}</strong>
+          <strong>
+            <bdi>{internship.company}</bdi> · {formatPeriod(internship)}
+          </strong>
           {' — '}
           {t(`internships.${internship.id}`)}
         </Typography>

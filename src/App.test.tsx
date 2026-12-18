@@ -51,6 +51,35 @@ describe('portfolio', () => {
     expect(pageText()).not.toMatch(/roadmap technique/i);
   });
 
+  it('switches to Arabic, right-to-left, keeping tech names in Latin letters', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'AR' }));
+    expect(await screen.findByRole('heading', { level: 2, name: 'الخبرة' })).toBeTruthy();
+    expect(document.documentElement.lang).toBe(Locale.AR);
+    expect(document.documentElement.dir).toBe('rtl');
+    expect(pageText()).toContain('NestJS');
+    expect(pageText()).not.toMatch(/\+216|26 693|legacy debt|roadmap/i);
+  });
+
+  it('isolates dates and company names so mixed text keeps its reading order', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'AR' }));
+    await screen.findByRole('heading', { level: 2, name: 'الخبرة' });
+    const isolated = Array.from(document.querySelectorAll('bdi')).map((node) => node.textContent);
+    expect(isolated).toContain('مارس 2025');
+    expect(isolated).toContain('حتى الآن');
+    expect(isolated).toContain('Intuitiv Group');
+  });
+
+  it('goes back to left-to-right when leaving Arabic', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'AR' }));
+    await screen.findByRole('heading', { level: 2, name: 'الخبرة' });
+    fireEvent.click(screen.getByRole('button', { name: 'EN' }));
+    expect(await screen.findByRole('heading', { level: 2, name: 'Experience' })).toBeTruthy();
+    expect(document.documentElement.dir).toBe('ltr');
+  });
+
   it('never links the repository that holds company documents', () => {
     render(<App />);
     expect(document.querySelector('a[href*="rag-hyperparams"]')).toBeNull();
