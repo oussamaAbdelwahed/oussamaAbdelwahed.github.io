@@ -1,3 +1,4 @@
+import type { EmotionCache } from '@emotion/cache';
 import { Container, CssBaseline, GlobalStyles } from '@mui/material';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
@@ -14,11 +15,11 @@ const globalStyles = {
   '@media print': { '.no-print': { display: 'none !important' } },
 };
 
-export const App = () => {
+export const App = ({ cache }: { cache?: EmotionCache }) => {
   useLightPrint();
 
   return (
-    <DirectionProvider>
+    <DirectionProvider cache={cache}>
       <CssBaseline enableColorScheme />
       <GlobalStyles styles={globalStyles} />
       <Header />

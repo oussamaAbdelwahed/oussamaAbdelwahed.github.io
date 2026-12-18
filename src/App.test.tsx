@@ -5,6 +5,7 @@ import { i18n, Locale } from './i18n';
 
 afterEach(async () => {
   cleanup();
+  window.history.replaceState(null, '', '/');
   await i18n.changeLanguage(Locale.EN);
 });
 
@@ -20,7 +21,7 @@ describe('portfolio', () => {
 
   it('switches to French and updates the document language', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'FR' }));
+    fireEvent.click(screen.getByRole('link', { name: 'FR' }));
     expect(await screen.findByRole('heading', { level: 2, name: 'Expérience' })).toBeTruthy();
     expect(document.documentElement.lang).toBe(Locale.FR);
   });
@@ -46,14 +47,14 @@ describe('portfolio', () => {
   it('no longer mentions the refactoring roadmap in either language', async () => {
     render(<App />);
     expect(pageText()).not.toMatch(/technical roadmap/i);
-    fireEvent.click(screen.getByRole('button', { name: 'FR' }));
+    fireEvent.click(screen.getByRole('link', { name: 'FR' }));
     await screen.findByRole('heading', { level: 2, name: 'Expérience' });
     expect(pageText()).not.toMatch(/roadmap technique/i);
   });
 
   it('switches to Arabic, right-to-left, keeping tech names in Latin letters', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'AR' }));
+    fireEvent.click(screen.getByRole('link', { name: 'AR' }));
     expect(await screen.findByRole('heading', { level: 2, name: 'الخبرة' })).toBeTruthy();
     expect(document.documentElement.lang).toBe(Locale.AR);
     expect(document.documentElement.dir).toBe('rtl');
@@ -63,7 +64,7 @@ describe('portfolio', () => {
 
   it('isolates dates and company names so mixed text keeps its reading order', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'AR' }));
+    fireEvent.click(screen.getByRole('link', { name: 'AR' }));
     await screen.findByRole('heading', { level: 2, name: 'الخبرة' });
     const isolated = Array.from(document.querySelectorAll('bdi')).map((node) => node.textContent);
     expect(isolated).toContain('مارس 2025');
@@ -71,11 +72,21 @@ describe('portfolio', () => {
     expect(isolated).toContain('Intuitiv Group');
   });
 
+  it('gives each language its own address and follows it', async () => {
+    render(<App />);
+    expect(screen.getByRole('link', { name: 'FR' }).getAttribute('href')).toBe('/fr/');
+    expect(screen.getByRole('link', { name: 'AR' }).getAttribute('href')).toBe('/ar/');
+    expect(screen.getByRole('link', { name: 'EN' }).getAttribute('href')).toBe('/');
+    fireEvent.click(screen.getByRole('link', { name: 'FR' }));
+    await screen.findByRole('heading', { level: 2, name: 'Expérience' });
+    expect(window.location.pathname).toBe('/fr/');
+  });
+
   it('goes back to left-to-right when leaving Arabic', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'AR' }));
+    fireEvent.click(screen.getByRole('link', { name: 'AR' }));
     await screen.findByRole('heading', { level: 2, name: 'الخبرة' });
-    fireEvent.click(screen.getByRole('button', { name: 'EN' }));
+    fireEvent.click(screen.getByRole('link', { name: 'EN' }));
     expect(await screen.findByRole('heading', { level: 2, name: 'Experience' })).toBeTruthy();
     expect(document.documentElement.dir).toBe('ltr');
   });

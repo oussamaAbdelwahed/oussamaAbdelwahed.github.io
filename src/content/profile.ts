@@ -1,3 +1,5 @@
+export const SITE_URL = 'https://oussamaabdelwahed.github.io';
+
 export const PROFILE = {
   name: 'Oussama Abdelwahed',
   email: 'ousabdelwahed@gmail.com',

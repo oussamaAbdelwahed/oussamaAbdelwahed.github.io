@@ -2,7 +2,7 @@ import { DarkMode, LightMode } from '@mui/icons-material';
 import { AppBar, Box, Button, Container, IconButton, Toolbar, useColorScheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { SectionId } from '../content/profile';
-import { Locale } from '../i18n';
+import { Locale, localePath } from '../i18n';
 
 enum Mode {
   LIGHT = 'light',
@@ -29,10 +29,16 @@ export const Header = () => {
           {Object.values(Locale).map((locale) => (
             <Button
               key={locale}
+              href={localePath(locale)}
+              hrefLang={locale}
               size="small"
               sx={{ minWidth: 40 }}
               variant={i18n.resolvedLanguage === locale ? 'contained' : 'text'}
-              onClick={() => void i18n.changeLanguage(locale)}
+              onClick={(event) => {
+                event.preventDefault();
+                window.history.pushState(null, '', localePath(locale));
+                void i18n.changeLanguage(locale);
+              }}
             >
               {locale.toUpperCase()}
             </Button>
