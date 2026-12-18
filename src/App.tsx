@@ -1,4 +1,4 @@
-import { Container, CssBaseline, GlobalStyles, ThemeProvider } from '@mui/material';
+import { Container, CssBaseline, GlobalStyles } from '@mui/material';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
 import { Experience } from './components/Experience';
@@ -7,7 +7,7 @@ import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
 import { useLightPrint } from './hooks/useLightPrint';
-import { theme } from './theme/theme';
+import { DirectionProvider } from './theme/direction';
 
 const globalStyles = {
   html: { scrollBehavior: 'smooth' },
@@ -18,7 +18,7 @@ export const App = () => {
   useLightPrint();
 
   return (
-    <ThemeProvider theme={theme}>
+    <DirectionProvider>
       <CssBaseline enableColorScheme />
       <GlobalStyles styles={globalStyles} />
       <Header />
@@ -30,6 +30,6 @@ export const App = () => {
         <Education />
         <Contact />
       </Container>
-    </ThemeProvider>
+    </DirectionProvider>
   );
 };
