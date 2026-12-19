@@ -1,4 +1,8 @@
 export const en = {
+  seo: {
+    description:
+      'Senior Full-Stack Web and GenAI engineer: React, TypeScript, Node.js, NestJS, PostgreSQL, RAG and LLM evaluation. From scoping to production.',
+  },
   nav: {
     experience: 'Experience',
     projects: 'Projects',

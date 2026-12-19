@@ -1,16 +1,23 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-arabic';
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
-import './i18n';
+import { i18n, localeFromPath } from './i18n';
 
 const root = document.getElementById('root');
 
+window.addEventListener('popstate', () => {
+  void i18n.changeLanguage(localeFromPath(window.location.pathname));
+});
+
 if (root) {
-  createRoot(root).render(
+  const app = (
     <StrictMode>
       <App />
-    </StrictMode>,
+    </StrictMode>
   );
+  // pre-rendered pages already hold the content; the dev server serves an empty root
+  if (root.childElementCount > 0) hydrateRoot(root, app);
+  else createRoot(root).render(app);
 }

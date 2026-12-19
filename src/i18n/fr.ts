@@ -1,6 +1,10 @@
 import type { en } from './en';
 
 export const fr: typeof en = {
+  seo: {
+    description:
+      'Ingénieur Full-Stack Web Senior et IA générative : React, TypeScript, Node.js, NestJS, PostgreSQL, RAG et évaluation de LLM. Du cadrage à la production.',
+  },
   nav: {
     experience: 'Expérience',
     projects: 'Projets',

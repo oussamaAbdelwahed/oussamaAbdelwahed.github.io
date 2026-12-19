@@ -1,6 +1,10 @@
 import type { en } from './en';
 
 export const ar: typeof en = {
+  seo: {
+    description:
+      'مهندس Full-Stack للويب (Senior) والذكاء الاصطناعي التوليدي: React وTypeScript وNode.js وNestJS وPostgreSQL وRAG وتقييم النماذج اللغوية. من التخطيط إلى الإنتاج.',
+  },
   nav: {
     experience: 'الخبرة',
     projects: 'المشاريع',
