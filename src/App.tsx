@@ -1,5 +1,6 @@
 import type { EmotionCache } from '@emotion/cache';
 import { Container, CssBaseline, GlobalStyles } from '@mui/material';
+import { BookCall } from './components/BookCall';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
 import { Experience } from './components/Experience';
@@ -23,6 +24,7 @@ export const App = ({ cache }: { cache?: EmotionCache }) => {
       <CssBaseline enableColorScheme />
       <GlobalStyles styles={globalStyles} />
       <Header />
+      <BookCall />
       <Container component="main" maxWidth="md">
         <Hero />
         <Experience />

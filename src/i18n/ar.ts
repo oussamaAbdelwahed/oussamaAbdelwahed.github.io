@@ -16,6 +16,7 @@ export const ar: typeof en = {
     theme: 'التبديل بين الوضع الفاتح والداكن',
     cv: 'حفظ كملف PDF',
     contact: 'تواصل معي',
+    book: 'احجز مكالمة',
     code: 'الشيفرة',
     verify: 'تحقق',
   },

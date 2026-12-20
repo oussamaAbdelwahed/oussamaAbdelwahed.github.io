@@ -16,6 +16,7 @@ export const fr: typeof en = {
     theme: 'Basculer entre thème clair et sombre',
     cv: 'Enregistrer en PDF',
     contact: 'Me contacter',
+    book: 'Réserver un appel',
     code: 'Code',
     verify: 'Vérifier',
   },
