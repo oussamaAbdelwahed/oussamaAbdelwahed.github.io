@@ -96,3 +96,13 @@ describe('portfolio', () => {
     expect(document.querySelector('a[href*="rag-hyperparams"]')).toBeNull();
   });
 });
+
+describe('book a call', () => {
+  it('renders a localized button wired to the Cal.com link', async () => {
+    render(<App />);
+    const button = screen.getByText('Book a call').closest('[data-cal-link]');
+    expect(button?.getAttribute('data-cal-link')).toBeTruthy();
+    await i18n.changeLanguage(Locale.FR);
+    expect(await screen.findByText('Réserver un appel')).toBeTruthy();
+  });
+});

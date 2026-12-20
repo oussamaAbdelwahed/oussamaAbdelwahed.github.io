@@ -14,6 +14,7 @@ export const en = {
     theme: 'Toggle light or dark theme',
     cv: 'Save as PDF',
     contact: 'Get in touch',
+    book: 'Book a call',
     code: 'Code',
     verify: 'Verify',
   },
