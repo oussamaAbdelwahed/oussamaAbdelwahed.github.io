@@ -60,3 +60,19 @@ describe('prerendered pages', () => {
     expect(map).toContain('hreflang="ar"');
   });
 });
+
+describe('company in search data', () => {
+  it('declares the SUARL with its tax id and city, without a street address', async () => {
+    const { head } = await render(Locale.EN);
+    const scripts = [
+      ...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
+    ].map((m) => JSON.parse(m[1]));
+    const company = scripts.find((s) => s['@type'] === 'ProfessionalService');
+    expect(company).toMatchObject({
+      name: 'NPCP TechForge SUARL',
+      taxID: '1852832F',
+      address: { addressLocality: 'Ariana', addressCountry: 'TN' },
+    });
+    expect(JSON.stringify(company)).not.toMatch(/streetAddress/);
+  });
+});

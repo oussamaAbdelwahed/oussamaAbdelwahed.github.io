@@ -3,9 +3,12 @@ import '@fontsource-variable/noto-sans-arabic';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
+import { initAnalytics } from './analytics';
 import { i18n, localeFromPath } from './i18n';
 
 const root = document.getElementById('root');
+
+initAnalytics();
 
 window.addEventListener('popstate', () => {
   void i18n.changeLanguage(localeFromPath(window.location.pathname));

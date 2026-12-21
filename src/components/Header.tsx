@@ -1,6 +1,7 @@
 import { DarkMode, LightMode } from '@mui/icons-material';
 import { AppBar, Box, Button, Container, IconButton, Toolbar, useColorScheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { AnalyticsEvent, track } from '../analytics';
 import { SectionId } from '../content/profile';
 import { Locale, localePath } from '../i18n';
 
@@ -36,6 +37,7 @@ export const Header = () => {
               variant={i18n.resolvedLanguage === locale ? 'contained' : 'text'}
               onClick={(event) => {
                 event.preventDefault();
+                track(AnalyticsEvent.LANGUAGE_CHANGED, { language: locale });
                 window.history.pushState(null, '', localePath(locale));
                 void i18n.changeLanguage(locale);
               }}
@@ -45,7 +47,10 @@ export const Header = () => {
           ))}
           <IconButton
             aria-label={t('actions.theme')}
-            onClick={() => setMode(isDark ? Mode.LIGHT : Mode.DARK)}
+            onClick={() => {
+              track(AnalyticsEvent.THEME_TOGGLED, { to: isDark ? Mode.LIGHT : Mode.DARK });
+              setMode(isDark ? Mode.LIGHT : Mode.DARK);
+            }}
           >
             {isDark ? <LightMode /> : <DarkMode />}
           </IconButton>

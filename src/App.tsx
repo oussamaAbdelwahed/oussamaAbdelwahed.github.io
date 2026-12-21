@@ -7,6 +7,8 @@ import { Experience } from './components/Experience';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
+import { Footer } from './components/Footer';
+import { Services } from './components/Services';
 import { Skills } from './components/Skills';
 import { useLightPrint } from './hooks/useLightPrint';
 import { DirectionProvider } from './theme/direction';
@@ -27,12 +29,14 @@ export const App = ({ cache }: { cache?: EmotionCache }) => {
       <BookCall />
       <Container component="main" maxWidth="md">
         <Hero />
+        <Services />
         <Experience />
         <Projects />
         <Skills />
         <Education />
         <Contact />
       </Container>
+      <Footer />
     </DirectionProvider>
   );
 };

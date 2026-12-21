@@ -1,6 +1,7 @@
 import { GitHub } from '@mui/icons-material';
 import { Box, Button, Card, CardContent, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { AnalyticsEvent, track } from '../analytics';
 import { PROJECTS } from '../content/catalog';
 import { SectionId } from '../content/profile';
 import { Section } from './Section';
@@ -23,7 +24,12 @@ export const Projects = () => {
               </Typography>
               <Tags items={stack} />
               {url && (
-                <Button href={url} startIcon={<GitHub />} sx={{ alignSelf: 'flex-start' }}>
+                <Button
+                  href={url}
+                  startIcon={<GitHub />}
+                  sx={{ alignSelf: 'flex-start' }}
+                  onClick={() => track(AnalyticsEvent.PROJECT_LINK_CLICKED, { project: id })}
+                >
                   {t('actions.code')}
                 </Button>
               )}
