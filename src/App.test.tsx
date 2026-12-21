@@ -106,3 +106,32 @@ describe('book a call', () => {
     expect(await screen.findByText('Réserver un appel')).toBeTruthy();
   });
 });
+
+describe('services and company', () => {
+  it('offers the vibe-coded rescue service first, reachable from nav and hero', () => {
+    render(<App />);
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(headings[0]).toBe('From vibe-coded prototype to production');
+    expect(screen.getByRole('link', { name: 'Services' }).getAttribute('href')).toBe('#services');
+    expect(
+      screen.getByRole('link', { name: 'Rescue my vibe-coded app' }).getAttribute('href'),
+    ).toBe('#services');
+    ['Audit', 'Harden & rebuild', 'Ongoing support'].forEach((name) =>
+      expect(screen.getByRole('heading', { level: 3, name })).toBeTruthy(),
+    );
+  });
+
+  it.each([
+    [Locale.EN, 'Invoiced by'],
+    [Locale.FR, 'Facturé par'],
+    [Locale.AR, 'تصدر الفواتير'],
+  ])('names the billing company and its tax id in %s', async (locale, phrase) => {
+    await i18n.changeLanguage(locale);
+    render(<App />);
+    expect(pageText()).toContain(phrase);
+    expect(pageText()).toContain('NPCP TechForge SUARL');
+    expect(pageText()).toContain('1852832F');
+    expect(document.querySelector('a[href*="registre-entreprises.tn"]')).toBeTruthy();
+    expect(pageText()).not.toMatch(/revolution|El Alia|Bizerte, Tunisia/i);
+  });
+});

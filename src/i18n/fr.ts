@@ -6,6 +6,7 @@ export const fr: typeof en = {
       'Ingénieur Full-Stack Web Senior et IA générative : React, TypeScript, Node.js, NestJS, PostgreSQL, RAG et évaluation de LLM. Du cadrage à la production.',
   },
   nav: {
+    services: 'Services',
     experience: 'Expérience',
     projects: 'Projets',
     skills: 'Compétences',
@@ -13,6 +14,7 @@ export const fr: typeof en = {
     contact: 'Contact',
   },
   actions: {
+    rescue: 'Sauver mon app codée à l’IA',
     theme: 'Basculer entre thème clair et sombre',
     cv: 'Enregistrer en PDF',
     contact: 'Me contacter',
@@ -29,6 +31,7 @@ export const fr: typeof en = {
     photo: 'Portrait d’Oussama Abdelwahed',
   },
   sections: {
+    services: 'Du prototype codé à l’IA à la production',
     experience: 'Expérience',
     projects: 'Projets IA et ingénierie',
     skills: 'Compétences',
@@ -120,5 +123,35 @@ export const fr: typeof en = {
     languagesTitle: 'Langues',
     languages: 'Arabe (langue maternelle) · Français (courant, C1) · Anglais (professionnel, B2)',
   },
-  contact: { text: 'Un projet ou un poste en tête ? Écrivez-moi.' },
+  services: {
+    intro:
+      'Vous avez construit votre MVP avec un outil d’IA et il doit maintenant tenir face à de vrais utilisateurs ? Je transforme les prototypes codés à l’IA en produits fiables, sécurisés et maintenables, en trois étapes.',
+    audit: {
+      title: 'Audit',
+      text: 'Environ une semaine. Revue du code, de la sécurité, de l’architecture et de la scalabilité, puis rapport écrit avec feuille de route priorisée et devis au forfait.',
+    },
+    rebuild: {
+      title: 'Consolidation & refonte',
+      text: 'Livraison au forfait : ré-architecture, authentification et sécurité, tests automatisés, CI/CD, monitoring et déploiement, en conservant vos fonctionnalités.',
+    },
+    retainer: {
+      title: 'Accompagnement continu',
+      text: 'Suivi mensuel optionnel : corrections, nouvelles fonctionnalités, gestion des incidents et code reviews pour votre équipe.',
+    },
+    scope:
+      'Refonte d’architecture et de code, plus finitions front-end sur votre design existant (pas de design de marque ni d’UX). Tarifs sur demande.',
+  },
+  company: {
+    billing: 'Facturé par',
+    registered: 'société immatriculée à',
+    country: 'Tunisie',
+    taxId: 'Matricule fiscal :',
+    verify: 'Vérifier au registre national des entreprises',
+    privacy:
+      'Ce site utilise PostHog (UE) pour mesurer l’audience et enregistrer les sessions afin de comprendre son usage.',
+  },
+  contact: {
+    text: 'Un projet ou un poste en tête ? Écrivez-moi.',
+    trust: 'Les contrats et factures sont émis par une société tunisienne immatriculée.',
+  },
 };

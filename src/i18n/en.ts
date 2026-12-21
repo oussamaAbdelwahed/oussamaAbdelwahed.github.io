@@ -4,6 +4,7 @@ export const en = {
       'Senior Full-Stack Web and GenAI engineer: React, TypeScript, Node.js, NestJS, PostgreSQL, RAG and LLM evaluation. From scoping to production.',
   },
   nav: {
+    services: 'Services',
     experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',
@@ -11,6 +12,7 @@ export const en = {
     contact: 'Contact',
   },
   actions: {
+    rescue: 'Rescue my vibe-coded app',
     theme: 'Toggle light or dark theme',
     cv: 'Save as PDF',
     contact: 'Get in touch',
@@ -27,6 +29,7 @@ export const en = {
     photo: 'Portrait of Oussama Abdelwahed',
   },
   sections: {
+    services: 'From vibe-coded prototype to production',
     experience: 'Experience',
     projects: 'AI & engineering projects',
     skills: 'Skills',
@@ -117,5 +120,35 @@ export const en = {
     languagesTitle: 'Languages',
     languages: 'Arabic (native) · French (fluent, C1) · English (professional, B2)',
   },
-  contact: { text: 'Have a project or a role in mind? Write to me.' },
+  services: {
+    intro:
+      'Built your MVP with an AI tool and it now has to survive real users? I turn vibe-coded prototypes into reliable, secure and maintainable products, in three steps.',
+    audit: {
+      title: 'Audit',
+      text: 'About one week. Review of code, security, architecture and scalability, then a written report with a prioritized roadmap and a fixed-scope quote.',
+    },
+    rebuild: {
+      title: 'Harden & rebuild',
+      text: 'Fixed-scope delivery: re-architecture, authentication and security, automated tests, CI/CD, monitoring and deployment, keeping your product features.',
+    },
+    retainer: {
+      title: 'Ongoing support',
+      text: 'Optional monthly support: fixes, new features, incident response and code reviews for your team.',
+    },
+    scope:
+      'Architecture and code redesign, plus front-end polish on your existing design (no brand or UX design). Pricing on request.',
+  },
+  company: {
+    billing: 'Invoiced by',
+    registered: 'a registered company based in',
+    country: 'Tunisia',
+    taxId: 'Tax ID (matricule fiscal):',
+    verify: 'Verify on the national trade registry',
+    privacy:
+      'This site uses PostHog (EU) analytics and session replay to understand how it is used.',
+  },
+  contact: {
+    text: 'Have a project or a role in mind? Write to me.',
+    trust: 'Contracts and invoices are issued by a registered Tunisian company.',
+  },
 };

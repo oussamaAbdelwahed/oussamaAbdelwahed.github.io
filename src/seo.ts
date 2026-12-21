@@ -1,5 +1,5 @@
 import { escape } from 'lodash-es';
-import { PROFILE, SITE_URL } from './content/profile';
+import { COMPANY, PROFILE, SITE_URL } from './content/profile';
 import { i18n, Locale, localePath } from './i18n';
 
 const OG_LOCALES: Record<Locale, string> = {
@@ -17,6 +17,9 @@ const KNOWS_ABOUT = [
   'Generative AI',
   'RAG',
 ];
+
+const ldJson = (data: object): string =>
+  `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
 
 const absolute = (locale: Locale): string => `${SITE_URL}${localePath(locale)}`;
 
@@ -36,6 +39,20 @@ export const headTags = (locale: Locale): string => {
     sameAs: [PROFILE.github, PROFILE.linkedin],
     knowsAbout: KNOWS_ABOUT,
   };
+  const company = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: COMPANY.legalName,
+    legalName: COMPANY.legalName,
+    taxID: COMPANY.taxId,
+    url: SITE_URL,
+    founder: { '@type': 'Person', name: PROFILE.name },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: COMPANY.city,
+      addressCountry: COMPANY.countryCode,
+    },
+  };
 
   return [
     `<title>${escape(title)}</title>`,
@@ -51,7 +68,8 @@ export const headTags = (locale: Locale): string => {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:locale" content="${OG_LOCALES[locale]}" />`,
     `<meta property="og:image" content="${SITE_URL}/og.jpg" />`,
-    `<script type="application/ld+json">${JSON.stringify(person).replaceAll('<', '\\u003c')}</script>`,
+    ldJson(person),
+    ldJson(company),
   ].join('\n    ');
 };
 
