@@ -25,13 +25,16 @@ const absolute = (locale: Locale): string => `${SITE_URL}${localePath(locale)}`;
 
 export const headTags = (locale: Locale): string => {
   const t = i18n.getFixedT(locale);
-  const title = `${PROFILE.name} | ${t('hero.role')}`;
+  const name = t('hero.name');
+  const title = `${name} | ${t('hero.role')}`;
   const description = t('seo.description');
   const url = absolute(locale);
   const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: PROFILE.name,
+    name,
+    // keeps the Arabic page findable by the Latin spelling
+    ...(name !== PROFILE.name && { alternateName: PROFILE.name }),
     jobTitle: t('hero.role'),
     description,
     url,

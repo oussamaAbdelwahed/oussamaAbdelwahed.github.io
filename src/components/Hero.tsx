@@ -17,7 +17,7 @@ export const Hero = () => {
     >
       <Stack spacing={2} alignItems="flex-start" sx={{ flex: 1 }}>
         <Chip color="primary" variant="outlined" label={t('hero.availability')} />
-        <Typography variant="h1">{PROFILE.name}</Typography>
+        <Typography variant="h1">{t('hero.name')}</Typography>
         <Typography variant="h5" component="p" color="primary" fontWeight={600}>
           {t('hero.role')}
         </Typography>

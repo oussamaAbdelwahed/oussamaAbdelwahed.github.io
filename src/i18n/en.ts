@@ -26,6 +26,7 @@ export const en = {
       'I take web platforms and GenAI features from scoping to production, with a software engineering degree and solid computer science foundations behind the work.',
     availability: 'Open to freelance missions and interesting roles',
     location: 'Tunisia · 4+ years of experience',
+    name: 'Oussama Abdelwahed',
     photo: 'Portrait of Oussama Abdelwahed',
   },
   sections: {

@@ -28,6 +28,7 @@ export const fr: typeof en = {
       'Je mène des plateformes web et des fonctionnalités d’IA générative du cadrage à la production, avec un diplôme d’ingénieur en génie logiciel et de solides bases en informatique.',
     availability: 'Ouvert aux missions freelance et aux opportunités',
     location: 'Tunisie · plus de 4 ans d’expérience',
+    name: 'Oussama Abdelwahed',
     photo: 'Portrait d’Oussama Abdelwahed',
   },
   sections: {
