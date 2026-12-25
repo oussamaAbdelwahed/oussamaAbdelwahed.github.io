@@ -23,7 +23,7 @@ export const en = {
   hero: {
     role: 'Senior Full-Stack Web & GenAI Engineer',
     pitch:
-      'I take web platforms and GenAI features from scoping to production, with a software engineering degree and solid computer science foundations behind the work.',
+      'My experience is solid and comes from small teams, where self-organization, autonomy and versatility are the key to success. I take web platforms and GenAI features from scoping to production, backed by a software engineering degree and solid computer science foundations.',
     availability: 'Open to freelance missions and interesting roles',
     location: 'Tunisia · 4+ years of experience',
     name: 'Oussama Abdelwahed',
