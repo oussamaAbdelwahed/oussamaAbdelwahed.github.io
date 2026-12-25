@@ -76,3 +76,16 @@ describe('company in search data', () => {
     expect(JSON.stringify(company)).not.toMatch(/streetAddress/);
   });
 });
+
+describe('name in Arabic', () => {
+  it('uses Arabic script on the Arabic page and keeps the Latin spelling searchable', async () => {
+    const { head, app } = await render(Locale.AR);
+    expect(app).toMatch(/<h1[^>]*>أسامة عبد الواحد<\/h1>/);
+    expect(app).toContain('صورة شخصية لأسامة عبد الواحد');
+    expect(head).toContain('<title>أسامة عبد الواحد | ');
+    expect(jsonLd(head)).toMatchObject({
+      name: 'أسامة عبد الواحد',
+      alternateName: 'Oussama Abdelwahed',
+    });
+  });
+});
