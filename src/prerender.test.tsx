@@ -40,7 +40,7 @@ describe('prerendered pages', () => {
     const person = jsonLd(head);
     expect(person).toMatchObject({ '@type': 'Person', name: 'Oussama Abdelwahed' });
     expect(head).toContain(
-      '<title>Oussama Abdelwahed | Senior Full-Stack Web &amp; GenAI Engineer</title>',
+      '<title>Oussama Abdelwahed | Forward Deployed Engineer · Senior Full-Stack &amp; GenAI</title>',
     );
     expect(head).not.toMatch(/ousabdelwahed@|\+216|tel:/);
   });
