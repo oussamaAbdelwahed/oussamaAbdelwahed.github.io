@@ -3,7 +3,7 @@ import type { en } from './en';
 export const fr: typeof en = {
   seo: {
     description:
-      'Ingénieur Full-Stack Web Senior et IA générative : React, TypeScript, Node.js, NestJS, PostgreSQL, RAG et évaluation de LLM. Du cadrage à la production.',
+      'Forward Deployed Engineer (FDE), full-stack senior et IA générative : React, TypeScript, Node.js, NestJS, PostgreSQL, RAG et évaluation de LLM. Du cadrage à la production.',
   },
   nav: {
     services: 'Services',
@@ -23,9 +23,9 @@ export const fr: typeof en = {
     verify: 'Vérifier',
   },
   hero: {
-    role: 'Ingénieur Full-Stack Web Senior & IA générative',
+    role: 'Forward Deployed Engineer · Full-Stack Senior & IA générative',
     pitch:
-      'Mon expérience, solide, s’est construite dans de petites équipes, où l’auto-organisation, l’autonomie et la polyvalence sont les clés du succès. Je mène des plateformes web et des fonctionnalités d’IA générative du cadrage à la production, avec un diplôme d’ingénieur en génie logiciel et de solides bases en informatique.',
+      'Forward Deployed Engineer (FDE), j’ai une solide expérience des petites équipes, où l’auto-organisation, l’autonomie et la polyvalence sont essentielles. Je travaille au plus près du problème du client et je mène des plateformes web et des fonctionnalités d’IA générative du cadrage à la production, avec un diplôme d’ingénieur en génie logiciel et de solides bases en informatique.',
     availability: 'Ouvert aux missions freelance et aux opportunités',
     location: 'Tunisie · plus de 4 ans d’expérience',
     name: 'Oussama Abdelwahed',

@@ -1,7 +1,7 @@
 export const en = {
   seo: {
     description:
-      'Senior Full-Stack Web and GenAI engineer: React, TypeScript, Node.js, NestJS, PostgreSQL, RAG and LLM evaluation. From scoping to production.',
+      'Forward Deployed Engineer (FDE), senior full-stack and GenAI: React, TypeScript, Node.js, NestJS, PostgreSQL, RAG and LLM evaluation. From scoping to production.',
   },
   nav: {
     services: 'Services',
@@ -21,9 +21,9 @@ export const en = {
     verify: 'Verify',
   },
   hero: {
-    role: 'Senior Full-Stack Web & GenAI Engineer',
+    role: 'Forward Deployed Engineer · Senior Full-Stack & GenAI',
     pitch:
-      'My experience is solid and comes from small teams, where self-organization, autonomy and versatility are the key to success. I take web platforms and GenAI features from scoping to production, backed by a software engineering degree and solid computer science foundations.',
+      'I’m a Forward Deployed Engineer (FDE) with solid experience in small teams, where self-organization, autonomy and versatility are key. I work close to the client’s problem and take web platforms and GenAI features from scoping to production, backed by a software engineering degree and solid computer science foundations.',
     availability: 'Open to freelance missions and interesting roles',
     location: 'Tunisia · 4+ years of experience',
     name: 'Oussama Abdelwahed',
