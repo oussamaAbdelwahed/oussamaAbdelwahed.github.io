@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+# keep the portrait out of Google Images; visitors and link previews still get it
+User-agent: Googlebot-Image
+Disallow: /og.jpg
+Disallow: /icon.png
+Disallow: /assets/photo-*
+
 Sitemap: https://oussamaabdelwahed.github.io/sitemap.xml
